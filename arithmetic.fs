@@ -1,5 +1,3 @@
-module Arithmetic
-
 let validateOperand value =
     if System.Double.IsNaN value || System.Double.IsInfinity value then
         Error "Invalid operand: NaN or Infinity is not allowed."
