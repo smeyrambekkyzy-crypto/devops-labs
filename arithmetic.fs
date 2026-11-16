@@ -1,45 +1,45 @@
-let validateOperand value =
-    if System.Double.IsNaN value || System.Double.IsInfinity value then
-        Error "Invalid operand: NaN or Infinity is not allowed."
-    elif value < 0.0 then
-        Error "Invalid operand: negative numbers are not allowed."
-    else
-        Ok value
+function add(a, b) {
+    if (typeof a !== "number" || typeof b !== "number" || isNaN(a) || isNaN(b)) {
+        return "Ошибка: введите числа!";
+    }
+    return a + b;
+}
 
-let add a b =
-    match validateOperand a, validateOperand b with
-    | Ok x, Ok y -> Ok (x + y)
-    | Error msg, _ -> Error msg
-    | _, Error msg -> Error msg
+function subtract(a, b) {
+    if (typeof a !== "number" || typeof b !== "number" || isNaN(a) || isNaN(b)) {
+        return "Ошибка: введите числа!";
+    }
+    return a - b;
+}
 
-let subtract a b =
-    match validateOperand a, validateOperand b with
-    | Ok x, Ok y -> Ok (x - y)
-    | Error msg, _ -> Error msg
-    | _, Error msg -> Error msg
+function multiply(a, b) {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        return "Ошибка: введите два числа!";
+    }
+    return a * b;
+}
 
-let multiply a b =
-    match validateOperand a, validateOperand b with
-    | Ok x, Ok y -> Ok (x * y)
-    | Error msg, _ -> Error msg
-    | _, Error msg -> Error msg
+function divide(a, b) {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        return "Ошибка: введите два числа!";
+    }
 
-let divide a b =
-    match validateOperand a, validateOperand b with
-    | Ok x, Ok y ->
-        if y = 0.0 then
-            Error "Division by zero is not allowed."
-        else
-            Ok (x / y)
-    | Error msg, _ -> Error msg
-    | _, Error msg -> Error msg
+    if (b == 0) {
+        return "Ошибка: делить на ноль нельзя!";
+    }
 
-printfn "add => %A" (add 10.0 5.0)
-printfn "subtract => %A" (subtract 20.0 7.0)
-printfn "multiply => %A" (multiply 3.0 4.0)
-printfn "divide => %A" (divide 50.0 5.0)
+    return a / b;
+}
 
-printfn "invalid add => %A" (add -1.0 5.0)
-printfn "invalid subtract => %A" (subtract 10.0 -3.0)
-printfn "invalid multiply => %A" (multiply 2.0 -4.0)
-printfn "invalid divide => %A" (divide 10.0 0.0)
+console.log("Сумма:", add(10, 5));
+console.log("Ошибка:", add("abc", 5));
+
+console.log("Разность:", subtract(10, 5));
+console.log("Ошибка:", subtract(10, "abc"));
+
+console.log("Произведение:", multiply(10, 5));
+console.log("Ошибка:", multiply("abc", 5));
+
+console.log("Частное:", divide(10, 5));
+console.log("Ошибка:", divide(10, "abc"));
+console.log("Деление на ноль:", divide(10, 0));
