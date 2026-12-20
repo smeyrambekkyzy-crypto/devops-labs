@@ -1,6 +1,6 @@
 # DevOps Labs
 
-Web development exercises and a local HTTP service by Sayana. [View my portfolio →](portfolio/README.md)
+Web development exercises and a local HTTP service by Sayana. [View my portfolio →](https://github.com/smeyrambekkyzy-crypto)
 
 ## Users API
 
