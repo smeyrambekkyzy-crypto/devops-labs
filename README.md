@@ -1,17 +1,28 @@
-# 🌙 Саяна · Web development
+# DevOps Labs
 
-Изучаю веб-разработку на практике. Собираю интерфейсы на React и пишу серверный код на JavaScript.
+Web development exercises and a local HTTP service by Sayana. [View my portfolio →](portfolio/README.md)
 
-## 02 · Проекты
+## Users API
 
-| Проект | Что внутри | Стек |
-| --- | --- | --- |
-| [StudyHub](https://github.com/smeyrambekkyzy-crypto/devops-1/tree/main/react.project) | Учебный сайт с разделами услуг, портфолио и контактов. Тексты вынесены в отдельный файл. | React · Vite |
-| [Users API](users-api) | Локальный HTTP-сервер для создания, поиска, изменения и удаления пользователей. | Node.js · JSON |
+[Explore the service](users-api) · **Node.js / HTTP / JSON**
 
-## Практикум
+Create, read, update and delete in-memory users. Run these commands with Node.js 22+ from the repository root. The service uses only built-in modules.
 
-- [Первая страница](labs/hello-world) — разметка HTML и подключение внешнего CSS.
-- [Карточки товаров](labs/product-cards) — галерея с описаниями техники. Откройте `index.html` в браузере.
-- [Арифметика](labs/javascript) — четыре операции с проверкой аргументов и отдельный пример деления.
-- [Сборка и публикация](https://github.com/smeyrambekkyzy-crypto/devops-1/blob/main/.github/workflows/deploy.yml) — конфигурация GitHub Actions для GitHub Pages.
+```sh
+node --test users-api/server.test.js
+node users-api/server.js
+```
+
+Open http://127.0.0.1:3000/users to inspect the list. Use sample data only.
+
+## Exercises
+
+| Lab | What to try |
+| --- | --- |
+| [Hello World](labs/hello-world) | Open index.html and change the background in the linked stylesheet. |
+| [Product cards](labs/product-cards) | Resize the page and try the detail buttons. |
+| [JavaScript arithmetic](labs/javascript) | Run `node labs/javascript/arithmetic.js` and compare the zero guard with `division.js`. |
+
+## Deployment example
+
+[StudyHub](https://github.com/smeyrambekkyzy-crypto/devops-1) uses GitHub Actions to lint a React site, build it with Vite and publish the result to [GitHub Pages](https://smeyrambekkyzy-crypto.github.io/devops-1/).

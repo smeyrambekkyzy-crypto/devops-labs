@@ -1,0 +1,14 @@
+[
+  {
+    "name": "StudyHub",
+    "source": "https://github.com/smeyrambekkyzy-crypto/devops-1",
+    "description": "A responsive React site for study projects. Reusable cards share one content file, and GitHub Actions builds and publishes the site.",
+    "demo": "https://smeyrambekkyzy-crypto.github.io/devops-1/"
+  },
+  {
+    "name": "Users API",
+    "source": "https://github.com/smeyrambekkyzy-crypto/saya/tree/main/users-api",
+    "description": "A local Node.js service for creating, reading and editing user records. HTTP tests cover the full CRUD cycle and invalid requests.",
+    "demo": null
+  }
+]
