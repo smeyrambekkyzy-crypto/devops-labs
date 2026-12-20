@@ -70,11 +70,14 @@ function deleteUser(res, id) {
 }
 
 async function readData(req) {
-  let body = "";
+  const chunks = [];
+  let bytes = 0;
   for await (const part of req) {
-    body += part;
+    bytes += part.length;
+    if (bytes > 16384) return undefined;
+    chunks.push(part);
   }
-  return JSON.parse(body);
+  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
 
 const server = http.createServer(async function (req, res) {
@@ -100,6 +103,10 @@ const server = http.createServer(async function (req, res) {
     if (req.method === "POST" || req.method === "PUT" || req.method === "PATCH") {
       try {
         data = await readData(req);
+        if (data === undefined) {
+          send(res, 413, { error: "Максимальный размер запроса — 16 КиБ." });
+          return;
+        }
       } catch {
         send(res, 400, { error: "Ошибка в JSON. Пример: {\"name\":\"Иван\"}" });
         return;
@@ -128,7 +135,9 @@ const server = http.createServer(async function (req, res) {
   }
 });
 
-server.listen(3000, "127.0.0.1", function () {
+module.exports = server;
+
+if (require.main === module) server.listen(3000, "127.0.0.1", function () {
   console.log("Сервер запущен: http://localhost:3000/users");
 });
 

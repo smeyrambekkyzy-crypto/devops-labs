@@ -1,16 +1,30 @@
 # Users API
 
-Запустите `node users-api/server.js` из корня репозитория. В другом терминале выполните `curl http://127.0.0.1:3000/users`.
+A local CRUD service built with the Node.js HTTP module. [server.js](server.js) handles routing, JSON validation and an in-memory list. [server.test.js](server.test.js) runs requests against a temporary loopback port.
 
-| Путь | Методы |
-| --- | --- |
-| `/users` | GET возвращает список, POST создаёт запись |
-| `/users/1` | GET читает запись, PUT заменяет её, PATCH меняет имя, DELETE удаляет запись |
+## Quick start
 
-Для POST, PUT и PATCH передайте JSON `{"name":"Анна"}`. Примеры запросов есть в конце [server.js](server.js).
+From the repository root with Node.js 22+, run the tests and start the service. No packages or credentials are required.
 
-## Доступ и данные
+```sh
+node --test users-api/server.test.js
+node users-api/server.js
+```
 
-Сервер слушает только 127.0.0.1. Любой клиент с доступом к порту может читать и менять все записи. Число в URL выбирает запись. Личность клиента сервер не проверяет.
+In a second terminal, try the following.
 
-Обработчик проверяет путь и метод, разбирает JSON для запросов с телом и передаёт данные функции нужной операции. Проверка имени отсеивает пустые строки. Пароли, сессии, API-ключи и токены не используются. Массив пользователей хранится в памяти и сбрасывается при перезапуске. Используйте вымышленные данные.
+```sh
+base=http://127.0.0.1:3000/users
+curl "$base"
+curl -H 'Content-Type: application/json' -d '{"name":"Demo"}' "$base"
+curl "$base/2"
+```
+
+| Route | Methods | Purpose |
+| --- | --- | --- |
+| /users | GET, POST | List users or add a name |
+| /users/:id | GET, PUT, PATCH, DELETE | Read, replace, edit or remove a record |
+
+POST, PUT and PATCH accept a JSON object with a nonempty string named `name`. Invalid input returns 400, unknown records 404, unsupported methods 405 and bodies over 16 KiB 413.
+
+**Local demo only.** Anyone with access to the port can change the records. Use fictional data. The server binds to 127.0.0.1 and resets on restart. Keep it off the public internet.
